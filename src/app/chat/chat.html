@@ -1,0 +1,36 @@
+<div class="chat-page">
+  <div class="chat-card">
+
+    <!-- Header -->
+    <div class="chat-header">
+      <h2>{{ title }}</h2>
+      <p>Your personal assistant</p>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-body">
+      <div
+        class="message user"
+        *ngFor="let msg of (messages$ | async)"
+      >
+        {{ msg.text}}
+      </div>
+
+      <div class="message bot">
+        Bot reply will appear here later
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input">
+      <input
+        type="text"
+        placeholder="Type your message..."
+        [(ngModel)]="messageText"
+        (keyup.enter)="sendMessage()"
+      />
+      <button (click)="sendMessage()">Send</button>
+    </div>
+
+  </div>
+</div>
